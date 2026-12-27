@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chair markar1</title>
+
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"></script>
+
+  <script>
+    AFRAME.registerComponent('model-check', {
+      init: function () {
+        this.el.addEventListener('model-loaded', function () {
+          console.log('Chair model loaded successfully');
+        });
+
+        this.el.addEventListener('model-error', function (event) {
+          console.error('Chair model failed to load:', event.detail);
+        });
+      }
+    });
+  </script>
+</head>
+
+<body style="margin: 0; overflow: hidden;">
+
+  <a-scene
+    embedded
+    arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: true;"
+    renderer="logarithmicDepthBuffer: true;"
+    vr-mode-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item
+        id="chairModel"
+        src="chair%20marker.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <a-marker
+      type="pattern"
+      url="patt.patt"
+      smooth="true"
+      smoothCount="10"
+      smoothTolerance="0.01"
+      smoothThreshold="5">
+
+      <a-entity
+        gltf-model="#chairModel"
+        model-check
+        position="0 0 0"
+        rotation="0 0 0"
+        scale="2 2 2">
+      </a-entity>
+
+    </a-marker>
+
+    <a-entity camera></a-entity>
+
+  </a-scene>
+
+</body>
+</html>
